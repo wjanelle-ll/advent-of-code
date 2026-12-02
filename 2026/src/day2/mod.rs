@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-pub fn part1(input: String) {
+pub fn part1(input: String) -> i32 {
     let mut ring_map: HashMap<char, i32> = HashMap::new();
     ring_map.insert('r', 0);
     ring_map.insert('o', 1);
@@ -23,9 +23,10 @@ pub fn part1(input: String) {
     }
 
     println!("{total_distance}");
+    total_distance
 }
 
-pub fn part2(input: String) {
+pub fn part2(input: String) -> i32 {
     let mut counts: HashMap<char, usize> = HashMap::new();
     for char in input.chars() {
         *counts.entry(char).or_default() += 1;
@@ -40,5 +41,24 @@ pub fn part2(input: String) {
         reordered_sequence += &char.to_string().repeat(n);
     }
 
-    part1(reordered_sequence);
+    part1(reordered_sequence)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_part1() {
+        assert_eq!(part1("roygbv".to_string()), 11);
+        assert_eq!(part1("vbgyor".to_string()), 30);
+        assert_eq!(part1("vvvvvv".to_string()), 35);
+    }
+
+    #[test]
+    fn test_part2() {
+        assert_eq!(part2("vrvbvg".to_string()), 33);
+        assert_eq!(part2("groovyyoyo".to_string()), 55);
+        assert_eq!(part2("roygbvroygbvroygbv".to_string()), 103);
+    }
 }

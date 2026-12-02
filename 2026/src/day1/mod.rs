@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 
-pub fn part1(input: String) {
+#[allow(dead_code)]
+pub fn part1(input: String) -> u32 {
     let ids: Vec<u32> = input
         .lines()
         .map(|line| line.parse::<u32>().unwrap())
@@ -29,9 +30,11 @@ pub fn part1(input: String) {
         product *= id;
     }
     println!("product: {product}");
+    product
 }
 
-pub fn part2(input: String) {
+#[allow(dead_code)]
+pub fn part2(input: String) -> u32 {
     let ids: Vec<u32> = input
         .lines()
         .map(|line| line.parse::<u32>().unwrap())
@@ -60,4 +63,42 @@ pub fn part2(input: String) {
         product *= id;
     }
     println!("product: {product}");
+    product
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const TEST_CASE: &str = "57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76";
+
+    #[test]
+    fn test_part1() {
+        assert_eq!(part1(TEST_CASE.to_string()), 186276);
+    }
+
+    #[test]
+    fn test_part2() {
+        assert_eq!(part2(TEST_CASE.to_string()), 193050);
+    }
 }
