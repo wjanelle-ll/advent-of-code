@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 
+#[allow(dead_code)]
 pub fn part1(input: String) -> i32 {
     let mut ring_map: HashMap<char, i32> = HashMap::new();
     ring_map.insert('r', 0);
@@ -26,6 +27,7 @@ pub fn part1(input: String) -> i32 {
     total_distance
 }
 
+#[allow(dead_code)]
 pub fn part2(input: String) -> i32 {
     let mut counts: HashMap<char, usize> = HashMap::new();
     for char in input.chars() {
