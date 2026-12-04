@@ -52,6 +52,7 @@ pub fn part1(input: String) -> i32 {
     square_count
 }
 
+#[allow(dead_code)]
 pub fn part2(input: String) -> i32 {
     let trees = collect_trees(input);
 
