@@ -2,6 +2,7 @@ mod day1;
 mod day2;
 mod day3;
 mod day4;
+mod day5;
 mod utils;
 
 fn main() {
@@ -11,6 +12,7 @@ fn main() {
     // day2::part2(read_input("./src/day2/input.txt"));
     // day3::part1(utils::read_input("./src/day3/input.txt"));
     // day3::part2(utils::read_input("./src/day3/input.txt"));
-    day4::part1(utils::read_input("./src/day4/input.txt"));
-    day4::part2(utils::read_input("./src/day4/input.txt"));
+    // day4::part1(utils::read_input("./src/day4/input.txt"));
+    // day4::part2(utils::read_input("./src/day4/input.txt"));
+    day5::part1(utils::read_input("./src/day5/input.txt"));
 }
