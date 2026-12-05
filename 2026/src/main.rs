@@ -14,5 +14,6 @@ fn main() {
     // day3::part2(utils::read_input("./src/day3/input.txt"));
     // day4::part1(utils::read_input("./src/day4/input.txt"));
     // day4::part2(utils::read_input("./src/day4/input.txt"));
-    day5::part1(utils::read_input("./src/day5/input.txt"));
+    // day5::part1(utils::read_input("./src/day5/input.txt"));
+    day5::part2(utils::read_input("./src/day5/input.txt"));
 }

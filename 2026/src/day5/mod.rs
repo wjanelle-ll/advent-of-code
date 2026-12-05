@@ -57,16 +57,16 @@ fn tokenize(input: String) -> Vec<Token> {
 
     tokens.append(&mut token_search(r"\[(bksp)\]", &input, |_| Token::Bksp));
 
-    for token in &tokens {
-        match token {
-            Token::Append(a) => println!("{a}"),
-            Token::Multiply(a) => println!("{a}"),
-            Token::Divide(a) => println!("{a}"),
-            Token::Replace((a, b)) => println!("{a}, {b}"),
-            Token::Oct => println!("oct"),
-            Token::Bksp => println!("bksp"),
-        }
-    }
+    // for token in &tokens {
+    //     match token {
+    //         Token::Append(a) => println!("{a}"),
+    //         Token::Multiply(a) => println!("{a}"),
+    //         Token::Divide(a) => println!("{a}"),
+    //         Token::Replace((a, b)) => println!("{a}, {b}"),
+    //         Token::Oct => println!("oct"),
+    //         Token::Bksp => println!("bksp"),
+    //     }
+    // }
 
     tokens
 }
@@ -102,6 +102,7 @@ fn calculate(tokens: &Vec<&Token>) -> i32 {
     display
 }
 
+#[allow(dead_code)]
 pub fn part1(input: String) -> i32 {
     let tokens = tokenize(input);
 
@@ -121,6 +122,39 @@ pub fn part1(input: String) -> i32 {
     total
 }
 
+fn try_extending_seq(
+    tokens: &Vec<Token>,
+    seq: &Vec<&Token>,
+    previous_displays: &mut HashSet<i32>,
+) -> () {
+    for token in tokens {
+        let mut new_seq = seq.clone();
+        new_seq.push(&token);
+        let display = calculate(&new_seq);
+
+        let looping = previous_displays.contains(&display);
+        if display.to_string().len() < 5 {
+            previous_displays.insert(display);
+            if !looping {
+                try_extending_seq(tokens, &new_seq, previous_displays);
+            }
+        }
+    }
+}
+
+#[allow(dead_code)]
+pub fn part2(input: String) -> i32 {
+    let tokens = tokenize(input);
+
+    let mut possible_displays: HashSet<i32> = HashSet::new();
+
+    try_extending_seq(&tokens, &vec![], &mut possible_displays);
+
+    let total = possible_displays.iter().fold(0, |acc, x| acc + x);
+    println!("{total}");
+    total
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -130,6 +164,14 @@ mod tests {
         assert_eq!(
             part1(crate::utils::read_input("./src/day5/sample.txt")),
             4268
+        );
+    }
+
+    #[test]
+    fn test_part2() {
+        assert_eq!(
+            part2(crate::utils::read_input("./src/day5/sample.txt")),
+            35332647
         );
     }
 }
